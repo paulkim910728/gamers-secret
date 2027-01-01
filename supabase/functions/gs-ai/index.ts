@@ -11,7 +11,7 @@ const cors: Record<string, string> = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-api-version",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-const MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"];
+const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.0-flash"];
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } });
@@ -107,21 +107,76 @@ async function catalogSave(url: string, service: string, query: string, parsed: 
   if (!up.ok) console.error("catalog upsert", up.status, await up.text().catch(() => ""));
 }
 
+async function discoverFlashModels(key: string): Promise<string[]> {
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models", { headers: { "x-goog-api-key": key } });
+    if (!r.ok) return [];
+    const data = (await r.json()) as { models?: Array<{ name?: string; supportedGenerationMethods?: string[] }> };
+    const names = (data.models || [])
+      .filter((m) => {
+        const n = (m.name || "").toLowerCase();
+        const methods = m.supportedGenerationMethods || [];
+        return methods.includes("generateContent") && n.includes("gemini") && n.includes("flash") &&
+          !/(embedding|imagen|veo|tts|audio|image|robotics|computer-use|aqa|thinking|live|native)/i.test(n);
+      })
+      .map((m) => (m.name || "").replace(/^models\//, ""));
+    return names.sort((a, b) => (b.includes("lite") ? 1 : 0) - (a.includes("lite") ? 1 : 0));
+  } catch {
+    return [];
+  }
+}
+
 async function callGemini(key: string, prompt: string, web: boolean) {
   const pref = Deno.env.get("GS_GEMINI_MODEL")?.trim();
-  const models = pref ? [pref, ...MODELS.filter((m) => m !== pref)] : MODELS;
-  const body: Record<string, unknown> = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
-  if (web) { body.tools = [{ google_search: {} }]; body.generationConfig = { temperature: 0.4 }; }
-  else body.generationConfig = { temperature: 0.4, responseMimeType: "application/json" };
-  let last: Response | null = null, used = models[0];
-  for (const m of models) {
-    used = m;
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
+  const models = pref ? [pref, ...MODELS.filter((m) => m !== pref)] : [...MODELS];
+
+  const reqModel = (m: string, useWeb: boolean) => {
+    const body: Record<string, unknown> = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
+    if (useWeb) { body.tools = [{ google_search: {} }]; body.generationConfig = { temperature: 0.4 }; }
+    else body.generationConfig = { temperature: 0.4, responseMimeType: "application/json" };
+    return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
       method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body),
     });
+  };
+
+  let last: Response | null = null, used = models[0];
+
+  // 1) 웹 검색 요청이면 기본 모델로 1회 시도 (무료 티어 검색 그라운딩 429/400 시 일반 JSON 모드로 자동 폴백)
+  if (web) {
+    used = models[0];
+    const r = await reqModel(used, true);
     last = r;
-    if (r.status !== 404 && r.status !== 503) break;
+    if (r.ok || (r.status !== 400 && r.status !== 404 && r.status !== 429 && r.status !== 503)) {
+      return { res: r, model: used };
+    }
+    console.warn("gemini web fallback", used, r.status);
   }
+
+  // 2) 일반 JSON 모드로 후보 모델 순차 폴백 (404/429/503 시 다음 모델 시도)
+  const tried = new Set<string>();
+  for (const m of models) {
+    tried.add(m);
+    used = m;
+    const r = await reqModel(m, false);
+    last = r;
+    if (r.ok || (r.status !== 404 && r.status !== 429 && r.status !== 503)) {
+      return { res: r, model: used };
+    }
+    console.warn("gemini model fallback", m, r.status);
+  }
+
+  // 3) 모든 고정 모델이 404/429/503이면 사용 가능한 flash 모델 자동 탐색
+  const discovered = (await discoverFlashModels(key)).filter((m) => !tried.has(m)).slice(0, 2);
+  for (const m of discovered) {
+    used = m;
+    const r = await reqModel(m, false);
+    last = r;
+    if (r.ok || (r.status !== 404 && r.status !== 429 && r.status !== 503)) {
+      return { res: r, model: used };
+    }
+    console.warn("gemini discovered fallback", m, r.status);
+  }
+
   return { res: last!, model: used };
 }
 
@@ -173,9 +228,12 @@ Deno.serve(async (req) => {
     const { res, model } = await callGemini(key, prompt, web);
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      console.error("gemini", model, res.status, JSON.stringify(data).slice(0, 500));
+      console.error("gemini", model, res.status, JSON.stringify(data).slice(0, 1000));
       await rpc(url, service, "gs_refund_ai", { p_user: user.id }).catch(() => {});
-      return json({ error: `AI가 답하지 못했어요 (${res.status}). 잠시 뒤 다시 해 주세요.`, code: "AI_FAILED" }, 502);
+      const msg = res.status === 429
+        ? "AI 서버 무료 한도에 잠시 걸렸어요 (429). 잠시 뒤 다시 시도하거나 설정에서 내 Gemini 키를 연결해 주세요."
+        : `AI가 답하지 못했어요 (${res.status}). 잠시 뒤 다시 해 주세요.`;
+      return json({ error: msg, code: "AI_FAILED" }, 502);
     }
     const text = (data?.candidates?.[0]?.content?.parts || []).map((p: { text?: string }) => p.text || "").join("");
     if (!text) {
