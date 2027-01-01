@@ -1,7 +1,7 @@
-// Gamer's secret Service Worker (v0.7 beta)
+// Gamer's secret Service Worker (v0.8 beta)
 // 앱 셸은 네트워크 우선(오프라인 시 캐시), 아이콘·폰트·CDN은 캐시 우선/백그라운드 갱신.
 // Supabase API·인증·Gemini API는 절대 캐시하지 않음.
-const CACHE = 'gamers-secret-v0.7';
+const CACHE = 'gamers-secret-v0.8';
 const SHELL = [
   './',
   './index.html',
