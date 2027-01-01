@@ -73,7 +73,8 @@ settings = { myName, geminiModel }
 - **클랜**: `clans(id, name, motto, color, owner)`, `clan_members(clan_id, user_id, role: owner|admin|member, joined_at)`, 초대 코드 `clan_invites(code, clan_id, expires_at)`. 클랜 순위·게임별 최강자는 DB 뷰로 계산.
 - **권한(RLS)**: 세션은 만든 사람과 참가자로 연결된 사람만 읽기, 점수 수정은 만든 사람만(참가자는 "이의 제기"). 클랜 통계는 멤버만. 메모는 본인만.
 - **옮기기**: 첫 로그인 때 이 기기 기록·친구·클랜을 올리고, 이름으로 만든 친구는 나중에 계정과 연결.
-- 확인 필요: 명규님이 Supabase 새 프로젝트(또는 MeGo 프로젝트에 테이블 추가)를 허락해야 시작.
+- **준비된 SQL**: `supabase/001_gamers_secret.sql` (테이블 10개 gs_*, 권한 확인 함수는 API에 안 드러나는 gs_private 스키마, 친구 코드 찾기 `gs_find_by_code`, 초대 코드 가입 `gs_join_clan`). 로컬 Postgres에서 권한 테스트 통과: 친구는 같이 한 판을 보지만 고칠 수 없음, 남의 메모는 안 보임, 친구가 아닌 사람은 참가자로 연결 불가, 모르는 사람에게는 아무것도 안 보임, 초대 코드로만 클랜 가입.
+- **만들 곳**: Supabase 무료 요금제는 활성 프로젝트 2개까지이고 이미 SeoJae, Daily flow 2개가 있음. 그래서 새 프로젝트 대신 Daily flow(MeGo) 프로젝트에 gs_ 테이블을 더하는 안을 추천(로그인 공유, MeGo 테이블은 건드리지 않음). 명규님 확인 후 실행.
 
 ## 7. 다음 단계
 1. 시제품으로 실제 게임 몇 판 기록해 보고 필드 더하기/빼기
