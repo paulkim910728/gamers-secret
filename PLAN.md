@@ -24,6 +24,8 @@
 
 16. **게임 표지와 정보 자동 채우기 (v0.5):** 배포 주소에서는 게임을 열면 영어 위키백과 요약 API(키·가입 없음)로 표지 사진을 찾아 넣고, 출처 링크를 붙여요. 표지가 없거나 미리보기 안에서는 "표지 사진 넣기"로 직접 찍거나 고른 사진을 작게 줄여 저장해요. 인원·시간이 빈 게임은 "정보 자동으로 채우기" 버튼이 AI로 채워요. BGG API는 등록·토큰이 필요해 쓰지 않았어요.
 17. **복기 도우미 (v0.5):** 기록을 저장하면 그 판 화면에 한 줄 조언이 떠요. 같은 게임 기록이 2판 이상이면 AI가 이긴 판과 진 판(전략 태그별 승률, 점수 항목 평균, 차례 순서, 지난 메모)을 비교해 "다음 판에 할 한 가지"와 근거 숫자를 줘요. AI가 없으면 같은 비교를 숫자로 계산해 보여 줘요. 조언은 그 기록에 저장되고 "다시 받기"로 새로 받아요.
+18. **AI 서버 연결과 하루 무료 횟수 (v0.6 beta):** 배포 주소에서 로그인하면 Supabase Edge Function `gs-ai`가 운영자 Gemini 키로 AI를 대신 불러요. 사용자는 키가 필요 없어요. 한 사람 하루 20회(서울 날짜 기준), 앱 전체 하루 300회가 기본값이고, 실패한 요청은 횟수에서 빼요. 횟수를 다 쓰면 안내 카드가 뜨고, 나중에 구독을 붙일 자리(`PREMIUM.url`)가 있어요. 개발·시험용으로 내 키를 넣는 칸은 설정 안 접힌 메뉴에 남겨 뒀어요.
+19. **무료 베타 표시 (v0.6 beta):** 머리글 로고 옆 BETA 배지, 설정 맨 아래 "무료 베타 버전" 안내.
 
 ## 2. 화면
 | 화면 | 내용 |
@@ -95,3 +97,9 @@ settings = { myName, geminiModel }
 2. GitHub 저장소 만들기(예: paulkim910728/gamers-secret) → GitHub Pages
 3. Supabase 테이블 + Edge Function(Gemini 프록시)
 4. PWA(홈 화면 추가, 오프라인)
+
+## 9. AI 서버 설정 (Supabase Edge Function gs-ai)
+- 키: Supabase 대시보드 > Edge Functions > Secrets에 `GS_GEMINI_API_KEY`. 없으면 같은 프로젝트의 `GEMINI_API_KEY`(MeGo가 쓰는 키)를 씀.
+- 선택: `GS_AI_DAILY_LIMIT`(기본 20), `GS_AI_GLOBAL_LIMIT`(기본 300, 0이면 제한 없음), `GS_GEMINI_MODEL`.
+- 사용량 표: `gs_ai_usage`(사용자·날짜별 횟수). 숫자 조정은 Secrets 값만 바꾸면 바로 반영.
+- 코드: supabase/functions/gs-ai/index.ts, SQL: supabase/003_gamers_secret_ai_quota.sql.
