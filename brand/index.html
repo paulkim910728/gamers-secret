@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamer's secret 로고·색감 3안</title>
+<meta name="claude:search" content="Three premium brand directions for a board game play log app called Gamer's secret, shown side by side. Each direction has a logo mark, a wordmark, a colour palette with hex codes and a phone mock-up of the app home screen. Looks like a brand presentation board with dark, emerald and burgundy themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cinzel:wght@500;600&family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#111012);--ink:light-dark(#1a1718,#f1ece8);--mute:light-dark(#6b6468,#aaa1a6);--card:light-dark(#ffffff,#1b191c);--line:light-dark(#e6e0dc,#302b31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 18px 8px}
+h1{font:700 32px/1.1 'Noto Serif KR',serif;margin:0 0 8px}
+header p{color:var(--mute);margin:0;max-width:680px}
+main{max-width:1240px;margin:0 auto;padding:16px 18px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.opt{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.hero{padding:28px 20px 22px;display:grid;place-items:center;gap:12px;text-align:center}
+.hero svg.mark{width:118px;height:118px}
+.word{font-size:30px;letter-spacing:.5px;line-height:1}
+.tag{font-size:12px;letter-spacing:2px;opacity:.8}
+.body{padding:18px 20px 22px;display:grid;gap:14px;flex:1}
+.body h2{font:700 21px/1.2 'Noto Serif KR',serif;margin:0}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.rec{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:12px;background:#c9a86a;color:#1a140c;margin-left:6px;vertical-align:3px}
+.pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw{border-radius:12px;height:54px;border:1px solid rgba(0,0,0,.08)}
+.pal div span{display:block;font-size:12px;color:var(--mute);margin-top:4px;line-height:1.3}
+.phone{margin:0 auto;width:min(100%,280px);border-radius:30px;padding:10px;background:#0c0b0c}
+.scr{border-radius:22px;overflow:hidden}
+.ph{padding:16px 14px 14px;display:flex;align-items:center;gap:8px}
+.ph svg{width:30px;height:30px;flex:none}
+.ph b{font-size:18px;line-height:1}
+.pb{padding:14px}
+.kpi{border-radius:16px;padding:14px;display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center}
+.kpi .n{font-size:26px;font-weight:700;line-height:1}
+.kpi small{font-size:11px;opacity:.75}
+.dots{display:flex;gap:4px;margin-top:6px}.dots i{width:10px;height:10px;border-radius:50%}
+.btnm{margin-top:10px;border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:13px}
+.row2{margin-top:12px;border-radius:14px;padding:10px 12px;font-size:12px;display:grid;gap:6px}
+.bar{height:7px;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0 10px;font-size:10px;text-align:center}
+.foot{max-width:1240px;margin:0 auto;padding:0 18px 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>Gamer's secret 로고·색감 3안</h1>
+<p>세 가지 고급스러운 방향이에요. 각 안에 로고, 색 조합, 앱 첫 화면에 입힌 모습을 나란히 놓았어요. 고르시면 그 안으로 앱 전체 색과 아이콘을 바꿔 드려요.</p>
+</header>
+<main id="opts"></main>
+<p class="foot">로고는 시안이에요. 고른 안은 앱 아이콘(홈 화면), 머리글, 버튼, 승률 색에 맞춰 다듬어요.</p>
+<script>
+{
+const O=[
+{id:'noir',name:'1안 · 누아르 볼트',rec:true,
+ why:'이름 속 "비밀"을 열쇠 구멍으로 담았어요. 먹색 바탕에 샴페인 골드만 쓰고, 승리는 금색으로 빛나게 해서 기록 앱인데도 수집품처럼 느껴져요.',
+ pal:[['#14110F','먹색'],['#2A2420','월넛'],['#C9A86A','샴페인 골드'],['#EFE6D6','아이보리']],
+ bg:'#14110F',fg:'#EFE6D6',acc:'#C9A86A',card:'#221D19',sub:'#8F8578',lose:'#4A413A',
+ font:"'Cinzel',serif",tag:'PLAY · RECORD · MASTER',
+ mark:(a,b)=>`<svg class="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="${a}" stroke-width="2.5"/><circle cx="60" cy="60" r="48" fill="none" stroke="${a}" stroke-width="1" opacity=".6"/><path fill="${a}" d="M60 30c-9 0-16 7-16 16 0 6 3 11 8 14l-5 30h26l-5-30c5-3 8-8 8-14 0-9-7-16-16-16z"/><circle cx="60" cy="46" r="5" fill="${b}"/></svg>`},
+{id:'emerald',name:'2안 · 에메랄드 클럽',
+ why:'보드게임 테이블의 초록 펠트와 황동 장식에서 가져왔어요. 육각 타일 안의 미플이 "진지하게 게임하는 사람들의 클럽" 느낌을 줘요. 낮에도 또렷하게 읽혀요.',
+ pal:[['#0F3B2E','딥 에메랄드'],['#175443','펠트'],['#B8934A','황동'],['#F4EFE3','크림']],
+ bg:'#0F3B2E',fg:'#F4EFE3',acc:'#B8934A',card:'#F4EFE3',cardInk:'#0F3B2E',sub:'#7C8F86',lose:'#CFC6B3',light:true,
+ font:"'Cormorant Garamond',serif",tag:'THE BOARD GAMER\u2019S LEDGER',
+ mark:(a,b)=>`<svg class="mark" viewBox="0 0 120 120"><path d="M60 8l45 26v52l-45 26-45-26V34z" fill="none" stroke="${a}" stroke-width="3"/><path d="M60 18l36 21v42l-36 21-36-21V39z" fill="${a}" opacity=".16"/><circle cx="60" cy="44" r="9" fill="${a}"/><path fill="${a}" d="M51 55h18l3 5 14 4-1 7-12 1 5 17H67l-7-10-7 10h-11l5-17-12-1-1-7 14-4z"/></svg>`},
+{id:'royal',name:'3안 · 로열 버건디',
+ why:'지금 앱의 자두색을 더 깊은 버건디로 다듬고 로즈 골드를 더했어요. G와 S를 주사위 면 안에 겹친 모노그램이라 지금 쓰시는 느낌을 그대로 이어 가요.',
+ pal:[['#4A0F25','버건디'],['#6B1D3C','자두'],['#D8A48F','로즈 골드'],['#FBF6F2','크림']],
+ bg:'#4A0F25',fg:'#FBF6F2',acc:'#D8A48F',card:'#FBF6F2',cardInk:'#4A0F25',sub:'#9C7B84',lose:'#E3D2CB',light:true,
+ font:"'Cormorant Garamond',serif",tag:'SECRETS OF EVERY GAME',
+ mark:(a,b)=>`<svg class="mark" viewBox="0 0 120 120"><rect x="14" y="14" width="92" height="92" rx="22" fill="none" stroke="${a}" stroke-width="3"/><circle cx="32" cy="32" r="4" fill="${a}"/><circle cx="88" cy="88" r="4" fill="${a}"/><text x="60" y="76" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="52" fill="${a}">G<tspan dx="-8" font-style="italic">S</tspan></text></svg>`}
+];
+const res=['win','win','lose','win','draw','win','lose','win'];
+const html=o=>{
+ const ink=o.light?o.cardInk:o.fg,cbg=o.card,wc=r=>r==='win'?o.acc:r==='draw'?o.sub:o.lose;
+ return `<article class="opt">
+ <div class="hero" style="background:${o.bg};color:${o.fg}">${o.mark(o.acc,o.bg)}<div class="word" style="font-family:${o.font};color:${o.fg}">Gamer's <span style="color:${o.acc}">secret</span></div><div class="tag" style="color:${o.acc}">${o.tag}</div></div>
+ <div class="body"><h2>${o.name}${o.rec?'<span class="rec">추천</span>':''}</h2><p>${o.why}</p>
+ <div class="pal">${o.pal.map(([c,n])=>`<div><div class="sw" style="background:${c}"></div><span>${n}<br>${c}</span></div>`).join('')}</div>
+ <div class="phone"><div class="scr" style="background:${o.light?'#ffffff':o.bg}">
+  <div class="ph" style="background:${o.bg};color:${o.fg}">${o.mark(o.acc,o.bg).replace('class="mark"','')}<b style="font-family:${o.font}">Gamer's secret</b></div>
+  <div class="pb" style="color:${ink}">
+   <div class="kpi" style="background:${cbg};color:${ink};${o.light?'border:1px solid '+o.lose:''}">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="${o.lose}" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" stroke="${o.acc}" stroke-width="11" stroke-linecap="round" stroke-dasharray="158 252" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="${ink}">63%</text></svg>
+    <div><small>전체 승률</small><div class="n" style="font-family:${o.font}">5승 3패</div><div class="dots">${res.map(r=>`<i style="background:${wc(r)}"></i>`).join('')}</div></div>
+   </div>
+   <div class="btnm" style="background:${o.light?o.bg:o.acc};color:${o.light?o.fg:o.bg}">오늘 게임 기록 남기기</div>
+   <div class="row2" style="background:${cbg};color:${ink};${o.light?'border:1px solid '+o.lose:''}"><b>이달의 게임 순위</b>${[['카탄',80],['스플렌더',60],['윙스팬',40]].map(([n,w],i)=>`<div>${i+1}. ${n}<div class="bar" style="background:${o.lose}"><i style="width:${w}%;background:${o.acc}"></i></div></div>`).join('')}</div>
+  </div>
+  <div class="nav" style="background:${o.light?'#ffffff':o.card};color:${o.sub}"><span style="color:${o.light?o.bg:o.acc};font-weight:700">홈</span><span>게임</span><span>기록</span><span>친구</span><span>통계</span></div>
+ </div></div>
+ </div></article>`};
+document.getElementById('opts').innerHTML=O.map(html).join('');
+}
+</script>
+</body>
+</html>
