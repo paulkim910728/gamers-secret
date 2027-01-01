@@ -734,9 +734,18 @@ function saveShare(){
 }
 
 /* ---------- 게임 소개·구매 링크 (검색 결과로 열림) ---------- */
+/* 제휴(수익) 링크 자리: 제휴 프로그램에서 받은 링크를 게임 id에 맞춰 넣으면 그 게임의 구매 버튼이 제휴 링크로 바뀌고 표시 문구가 함께 보여요.
+   예) catan:'https://link.coupang.com/a/xxxx'  (https 주소만 씀). 비워 두면 지금처럼 검색 링크만 보여요.
+   AFF_ANY: 게임별 링크가 없을 때 쓸 제휴 검색 링크 만들기 함수. 비워 두면(null) 일반 검색 링크. */
+const AFF={
+ links:{},
+ any:null, // 예) q=>'https://...제휴 검색 주소...?q='+encodeURIComponent(q)
+ note:"이 링크로 구매하면 Gamer's secret이 일정액의 수수료를 받을 수 있어요."
+};
+function affUrl(g){const u=AFF.links[g.id]||(typeof AFF.any==='function'?AFF.any((g.name||'')+' 보드게임'):'');return /^https:\/\//.test(String(u||''))?String(u):''}
 function gameLinks(g){
- const k=encodeURIComponent((g.name||'')+' 보드게임'),en=encodeURIComponent(g.nameEn||g.name||'');
- return `<div class="links"><a href="https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=${en}" target="_blank" rel="noopener">BGG에서 소개 보기</a><a href="https://www.coupang.com/np/search?q=${k}" target="_blank" rel="noopener">쿠팡에서 찾기</a><a href="https://search.naver.com/search.naver?query=${k}" target="_blank" rel="noopener">네이버에서 찾기</a></div><p class="mute small">검색 결과로 열려요. 판매처와 가격은 그 페이지에서 확인해 주세요.</p>`;
+ const k=encodeURIComponent((g.name||'')+' 보드게임'),en=encodeURIComponent(g.nameEn||g.name||''),aff=affUrl(g);
+ return `<div class="links">${aff?`<a href="${esc(aff)}" target="_blank" rel="noopener sponsored" style="background:var(--plum);border-color:var(--plum);color:#fff">구매하기</a>`:`<a href="https://www.coupang.com/np/search?q=${k}" target="_blank" rel="noopener">쿠팡에서 찾기</a>`}<a href="https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=${en}" target="_blank" rel="noopener">BGG에서 소개 보기</a><a href="https://search.naver.com/search.naver?query=${k}" target="_blank" rel="noopener">네이버에서 찾기</a></div><p class="mute small">${aff?esc(AFF.note)+' ':''}${aff?'검색 링크는':'모두'} 검색 결과로 열려요. 판매처와 가격은 그 페이지에서 확인해 주세요.</p>`;
 }
 /* ---------- 이달의 순위 ---------- */
 const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
