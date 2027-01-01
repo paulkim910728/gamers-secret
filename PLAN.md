@@ -79,7 +79,14 @@ settings = { myName, geminiModel }
 - **준비된 SQL**: `supabase/001_gamers_secret.sql` (테이블 10개 gs_*, 권한 확인 함수는 API에 안 드러나는 gs_private 스키마, 친구 코드 찾기 `gs_find_by_code`, 초대 코드 가입 `gs_join_clan`). 로컬 Postgres에서 권한 테스트 통과: 친구는 같이 한 판을 보지만 고칠 수 없음, 남의 메모는 안 보임, 친구가 아닌 사람은 참가자로 연결 불가, 모르는 사람에게는 아무것도 안 보임, 초대 코드로만 클랜 가입.
 - **만들 곳**: Supabase 무료 요금제는 활성 프로젝트 2개까지이고 이미 SeoJae, Daily flow 2개가 있음. 그래서 새 프로젝트 대신 Daily flow(MeGo) 프로젝트에 gs_ 테이블을 더하는 안을 추천(로그인 공유, MeGo 테이블은 건드리지 않음). 2027-01-01 명규님 확인 후 Daily flow에 적용 완료(마이그레이션 gamers_secret_init). v0.4에서 앱에 로그인·동기화를 붙임. 배포 주소가 정해지면 Supabase 로그인 설정의 Redirect URLs에 그 주소를 더해야 구글 로그인 후 이 앱으로 돌아옴(명규님 확인 후).
 
-## 7. 다음 단계
+## 7. 배포 준비 (2027-01-01)
+- MeGo는 공개 저장소 + GitHub Pages(https://paulkim910728.github.io/TODO/)로 배포 중이고, 같은 Daily flow 로그인을 씀.
+- 안 1) 저장소를 공개로 바꾸고 GitHub Pages(무료): 주소 https://paulkim910728.github.io/gamers-secret/ . 저장소에는 공개용 Supabase 키만 있고 비밀값 없음(확인함). 비공개 저장소의 Pages는 GitHub 유료 플랜이 필요.
+- 안 2) 저장소는 비공개로 두고 Vercel 무료 플랜: Vercel 계정 연결이 필요하고 주소는 Vercel이 정함.
+- 어느 쪽이든 명규님이 Supabase 대시보드 > Authentication > URL Configuration > Redirect URLs에 배포 주소를 추가해야 구글 로그인 후 이 앱으로 돌아옴(연결된 도구로는 이 설정을 바꿀 수 없음).
+- 배포할 때 홈 화면 추가용 manifest·아이콘도 함께 넣기.
+
+## 8. 다음 단계
 1. 시제품으로 실제 게임 몇 판 기록해 보고 필드 더하기/빼기
 2. GitHub 저장소 만들기(예: paulkim910728/gamers-secret) → GitHub Pages
 3. Supabase 테이블 + Edge Function(Gemini 프록시)
