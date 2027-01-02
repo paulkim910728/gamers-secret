@@ -173,6 +173,12 @@ nav.tab .rec span.c{background:var(--gold);color:#14110F;box-shadow:0 4px 16px r
 .htitle{min-width:0;flex:1}
 .htitle h1{font-family:'Noto Serif KR','Cinzel',serif;font-size:21px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .htitle small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgg-item{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.bgg-item:first-child{border-top:0}
+.bgg-item .no{font-family:var(--head);font-size:24px;text-align:center;line-height:1.1;color:var(--gold)}
+.mini-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mini-links a,.mini-links button{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:18px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13px;background:transparent}
+.mini-links a.cp{background:var(--gold);border-color:var(--gold);color:#14110F;font-weight:700}
 .toast{background:var(--gold);color:#14110F}
 .stars button.on{color:var(--gold)}
 input,select,textarea{background:#1A1613;border-color:#3A322B;color:var(--ink)}
@@ -560,7 +566,7 @@ function vSettings(){
  return cloud.card(true)+`<section class="card"><h2>설정</h2><label class="f" for="myName">내 이름 (기록할 때 자동으로 들어가요)</label><input id="myName" value="${esc(S.settings.myName)}" maxlength="20"><p class="mute small">저장 위치: ${mode}</p></section>
  <section class="card"><h3>AI 연결</h3>${S.ai.kind==='claude'?`<p>Claude가 게임 정보와 코칭을 맡고 있어요. 따로 키가 필요 없어요.</p>`:inClaude?`<p class="mute">이 화면에서는 AI를 쓸 수 없어요. Claude에 로그인한 상태로 열어 주세요.</p>`:`${S.ai.kind==='server'?`<p>무료 베타 기간에는 로그인만 하면 키 없이 AI를 써요.${S.ai.quota&&S.ai.quota.limit?` 오늘 남은 무료 AI는 ${Math.max(0,S.ai.quota.remaining)}/${S.ai.quota.limit}회예요.`:' 한 사람이 하루에 쓸 수 있는 무료 횟수가 정해져 있어요.'}</p>`:cloud.sb&&!cloud.user?`<p class="mute">로그인하면 키 없이 AI로 게임 정보, 코칭, 복기 도우미를 쓸 수 있어요.</p>`:S.ai.kind==='gemini'?`<p>내 Gemini 키로 AI를 쓰고 있어요.</p>`:`<p class="mute">AI가 연결되지 않았어요.</p>`}${limitHtml()}<details style="margin-top:10px"><summary class="mute small">내 Gemini 키로 쓰기 (개발·시험용)</summary><p class="mute small">키를 넣으면 이 기기 브라우저에만 저장되고, 서버 대신 이 키로 바로 Gemini를 불러요. 무료 횟수 제한이 없지만 사용량은 그 키로 잡혀요.</p><label class="f" for="gkey">Gemini API 키</label><input id="gkey" type="password" autocomplete="off" placeholder="${ls.get(KEYK)?'저장됨 · 바꾸려면 새로 입력':'AIza로 시작하는 키'}"><label class="f" for="gmodel">모델</label><input id="gmodel" value="${esc(S.settings.geminiModel)}"><div class="row" style="margin-top:10px"><button class="btn sm" data-savekey>키 저장</button>${ls.get(KEYK)?'<button class="btn danger sm" data-delkey>키 지우기</button>':''}</div></details>`}</section>
  <section class="card"><h3>백업과 복원</h3><p class="mute small">내 게임과 기록을 글자로 복사해 메모장 등에 보관하고, 붙여넣어 되살릴 수 있어요. API 키는 들어가지 않아요.</p><div class="row"><button class="btn ghost sm" data-copy>백업 복사</button><button class="btn ghost sm" data-import>붙여넣어 복원</button></div><div id="bk"></div></section>
- <section class="card"><h3>Gamer's secret 무료 베타</h3><p class="mute small"><b>무료 베타 버전</b>이에요. 지금은 모든 기능을 무료로 쓸 수 있고, 써 보신 의견을 반영해 계속 고쳐 나가요. 로그인하면 기록, 친구, 클랜이 계정에 저장돼 다른 기기에서도 이어져요. 처음 화면의 예시 기록은 내 기록을 남기면 사라져요. AI 룰 요약은 틀릴 수 있으니 실제 룰북과 함께 보세요.<br>오프라인 지원(PWA): ${S.swState==='ready'?'준비됨 (인터넷이 끊겨도 기록·통계 사용 가능)':S.swState==='update'?'새 버전이 준비됐어요':'배포 주소에서 자동으로 켜져요'}${S.swState==='update'?' <button class="btn sm" style="margin-left:6px" data-sw-update>업데이트</button>':''}<br>Gamer's secret v0.9.1 beta</p></section>`;
+ <section class="card"><h3>Gamer's secret 무료 베타</h3><p class="mute small"><b>무료 베타 버전</b>이에요. 지금은 모든 기능을 무료로 쓸 수 있고, 써 보신 의견을 반영해 계속 고쳐 나가요. 로그인하면 기록, 친구, 클랜이 계정에 저장돼 다른 기기에서도 이어져요. 처음 화면의 예시 기록은 내 기록을 남기면 사라져요. AI 룰 요약은 틀릴 수 있으니 실제 룰북과 함께 보세요.<br>오프라인 지원(PWA): ${S.swState==='ready'?'준비됨 (인터넷이 끊겨도 기록·통계 사용 가능)':S.swState==='update'?'새 버전이 준비됐어요':'배포 주소에서 자동으로 켜져요'}${S.swState==='update'?' <button class="btn sm" style="margin-left:6px" data-sw-update>업데이트</button>':''}<br>Gamer's secret v0.9.2 beta</p></section>`;
 }
 
 const ROOT_VIEWS=new Set(['home','games','friends','stats']);
@@ -1017,20 +1023,44 @@ JSON 하나만 출력: {"tip":"다음 판에 할 한 가지(40자 이내, 존댓
  const box=$('tipbox');if(box&&S.sheetS===s.id)box.innerHTML=tipHtml(ns);
 }
 
-/* ---------- 게임 소개·구매 링크 (검색 결과로 열림) ---------- */
-/* 제휴(수익) 링크 자리: 제휴 프로그램에서 받은 링크를 게임 id에 맞춰 넣으면 그 게임의 구매 버튼이 제휴 링크로 바뀌고 표시 문구가 함께 보여요.
-   예) catan:'https://link.coupang.com/a/xxxx'  (https 주소만 씀). 비워 두면 지금처럼 검색 링크만 보여요.
-   AFF_ANY: 게임별 링크가 없을 때 쓸 제휴 검색 링크 만들기 함수. 비워 두면(null) 일반 검색 링크. */
+/* ---------- 게임 소개(BGG) · 쿠팡 파트너스 구매 링크 ---------- */
+/* 쿠팡 파트너스 링크 자리:
+   - AFF.links: 게임 id 또는 한글 이름별 쿠팡 파트너스 단축 링크(https://link.coupang.com/a/...)
+     예) catan:'https://link.coupang.com/a/xxxx', '브라스: 버밍엄':'https://link.coupang.com/a/yyyy'
+   - AFF.any: 개별 링크가 없는 모든 게임에 적용할 쿠팡 파트너스 검색 링크 함수(소유자 확인 후 입력).
+   - 비워 두면 일반 쿠팡 검색 링크로 열리고, 제휴 링크가 적용된 버튼에만 파트너스 고지 문구가 표시돼요. */
 const AFF={
  links:{},
- any:null, // 예) q=>'https://...제휴 검색 주소...?q='+encodeURIComponent(q)
- note:"이 링크로 구매하면 Gamer's secret이 일정액의 수수료를 받을 수 있어요."
+ any:null, // 예) q=>'https://...쿠팡 파트너스 검색 링크...'
+ note:'이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
 };
-function affUrl(g){const u=AFF.links[g.id]||(typeof AFF.any==='function'?AFF.any((g.name||'')+' 보드게임'):'');return /^https:\/\//.test(String(u||''))?String(u):''}
-function gameLinks(g){
- const k=encodeURIComponent((g.name||'')+' 보드게임'),en=encodeURIComponent(g.nameEn||g.name||''),aff=affUrl(g);
- return `<div class="links">${aff?`<a href="${esc(aff)}" target="_blank" rel="noopener sponsored" style="background:var(--gold);border-color:var(--gold);color:#14110F">구매하기</a>`:`<a href="https://www.coupang.com/np/search?q=${k}" target="_blank" rel="noopener">쿠팡에서 찾기</a>`}<a href="https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=${en}" target="_blank" rel="noopener">BGG에서 소개 보기</a><a href="https://search.naver.com/search.naver?query=${k}" target="_blank" rel="noopener">네이버에서 찾기</a></div><p class="mute small">${aff?esc(AFF.note)+' ':''}${aff?'검색 링크는':'모두'} 검색 결과로 열려요. 판매처와 가격은 그 페이지에서 확인해 주세요.</p>`;
+function affUrl(g){
+ const u=(g&&(AFF.links[g.id]||AFF.links[g.name]))||(typeof AFF.any==='function'?AFF.any((g&&g.name||'')+' 보드게임'):'');
+ return /^https:\/\//.test(String(u||''))?String(u):'';
 }
+function coupangLink(g){
+ const aff=affUrl(g);
+ if(aff)return{url:aff,aff:true};
+ return{url:'https://www.coupang.com/np/search?q='+encodeURIComponent((g&&g.name||'')+' 보드게임'),aff:false};
+}
+function bggSearchUrl(g){return 'https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q='+encodeURIComponent((g&&(g.nameEn||g.name))||'')}
+function gameLinks(g){
+ const cp=coupangLink(g),bgg=bggSearchUrl(g);
+ return `<div class="links"><a href="${esc(cp.url)}" target="_blank" rel="${cp.aff?'noopener sponsored':'noopener'}" style="background:var(--gold);border-color:var(--gold);color:#14110F;font-weight:700">${cp.aff?'쿠팡에서 구매하기':'쿠팡에서 찾기'}</a><a href="${esc(bgg)}" target="_blank" rel="noopener">BGG 정보 보기</a></div><p class="mute small">${cp.aff?esc(AFF.note)+' ':''}쿠팡은 판매·가격 확인, BGG는 해외 평점·정보 확인용으로 열려요.</p>`;
+}
+/* ---------- 글로벌 보드게임 순위 (BGG 역대 종합 Top 10) ---------- */
+const BGG_TOP10=[
+ {rank:1,id:slug('brass: birmingham'),name:'브라스: 버밍엄',nameEn:'Brass: Birmingham',players:'2~4인',playTime:'60~120분',weight:3.9,oneLiner:'영국 산업혁명 시대 운하·철도와 산업망을 짓는 묵직한 경제 전략 게임'},
+ {rank:2,id:slug('pandemic legacy: season 1'),name:'팬데믹 레거시: 시즌 1',nameEn:'Pandemic Legacy: Season 1',players:'2~4인',playTime:'60분',weight:2.8,oneLiner:'한 판의 결과가 다음 판에 영구히 남는 12개월 캠페인 협력 게임'},
+ {rank:3,id:slug('ark nova'),name:'아크 노바',nameEn:'Ark Nova',players:'1~4인',playTime:'90~150분',weight:3.7,oneLiner:'현대식 동물원을 설계하고 보존 프로젝트를 이끌어가는 전략 카드 게임'},
+ {rank:4,id:slug('gloomhaven'),name:'글룸헤이븐',nameEn:'Gloomhaven',players:'1~4인',playTime:'60~120분',weight:3.9,oneLiner:'주사위 없이 카드 전술로 던전을 공략하는 대서사 협력 캠페인 게임'},
+ {rank:5,id:slug('twilight imperium: fourth edition'),name:'황혼의 제국 4판',nameEn:'Twilight Imperium: Fourth Edition',players:'3~6인',playTime:'240~480분',weight:4.3,oneLiner:'외교·무역·전쟁으로 은하 제국의 패권을 겨루는 초대형 스페이스 오페라'},
+ {rank:6,id:slug('dune: imperium'),name:'듄: 임페리움',nameEn:'Dune: Imperium',players:'1~4인',playTime:'60~120분',weight:3.0,oneLiner:'덱빌딩과 일꾼 배치가 결합된 아라키스 패권 다툼 전략 게임'},
+ {rank:7,id:'tfm',name:'테라포밍 마스',nameEn:'Terraforming Mars',players:'1~5인',playTime:'120분',weight:3.3,oneLiner:'기업을 이끌고 화성을 살 만한 땅으로 바꾸며 점수를 겨루는 엔진 게임'},
+ {rank:8,id:slug('war of the ring: second edition'),name:'반지 전쟁 2판',nameEn:'War of the Ring: Second Edition',players:'2~4인',playTime:'150~180분',weight:4.2,oneLiner:'반지의 제왕 원정대와 사우론 군대가 맞붙는 2인 비대칭 대작'},
+ {rank:9,id:slug('star wars: rebellion'),name:'스타워즈: 리벨리온',nameEn:'Star Wars: Rebellion',players:'2~4인',playTime:'180~240분',weight:3.7,oneLiner:'은하 제국과 반란군 연합의 숨 막히는 숨바꼭질·전쟁 비대칭 게임'},
+ {rank:10,id:slug('dune: imperium – uprising'),name:'듄: 임페리움 - 업라이징',nameEn:'Dune: Imperium – Uprising',players:'1~4인',playTime:'60~120분',weight:3.5,oneLiner:'모래벌레와 첩보 요소가 더해진 듄: 임페리움 독립 확장 신작'}
+];
 /* ---------- 이달의 순위 ---------- */
 const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 function monthRank(m){
@@ -1047,8 +1077,17 @@ function vRank(){
  S.rankM??=(monthRank(ym(new Date())).length||!sorted()[0])?ym(new Date()):String(sorted()[0].date).slice(0,7);const m=S.rankM,[y,mo]=m.split('-').map(Number);
  const prev=ym(new Date(y,mo-2,1)),next=ym(new Date(y,mo,1)),canNext=next<=ym(new Date());
  const scope=S.rankScope||'mine';
- const head=`<div class="row"><h2 class="sp">이달의 게임 순위</h2><div class="mnav"><button class="btn ghost sm" data-month="${prev}" aria-label="이전 달">‹</button><b>${y}년 ${mo}월</b><button class="btn ghost sm" data-month="${next}" ${canNext?'':'disabled'} aria-label="다음 달">›</button></div></div>
- <div class="tabs" role="tablist"><button role="tab" aria-selected="${scope==='mine'}" class="${scope==='mine'?'on':''}" data-rscope="mine">내 순위</button><button role="tab" aria-selected="${scope==='global'}" class="${scope==='global'?'on':''}" data-rscope="global">전체 사용자</button></div>`;
+ const head=`<div class="row"><h2 class="sp">게임 순위</h2>${scope==='bgg'?'':`<div class="mnav"><button class="btn ghost sm" data-month="${prev}" aria-label="이전 달">‹</button><b>${y}년 ${mo}월</b><button class="btn ghost sm" data-month="${next}" ${canNext?'':'disabled'} aria-label="다음 달">›</button></div>`}</div>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="${scope==='mine'}" class="${scope==='mine'?'on':''}" data-rscope="mine">내 순위</button><button role="tab" aria-selected="${scope==='global'}" class="${scope==='global'?'on':''}" data-rscope="global">전체 사용자</button><button role="tab" aria-selected="${scope==='bgg'}" class="${scope==='bgg'?'on':''}" data-rscope="bgg">글로벌 Top 10</button></div>`;
+ if(scope==='bgg'){
+  const anyAff=BGG_TOP10.some(g=>coupangLink(g).aff);
+  const items=BGG_TOP10.map(g=>{
+   const cp=coupangLink(g),known=!!(G()[g.id]||CAT[g.id]);
+   const act=known?`data-open-g="${esc(g.id)}"`:`data-search-g="${esc(g.name)}"`;
+   return `<div class="bgg-item"><span class="no">${g.rank}</span><div><button class="item" style="padding:0;min-height:0" ${act}><span class="sp"><b>${esc(g.name)}</b> <span class="mute small">${esc(g.nameEn)}</span><br><span class="mute small">${esc(g.players)} · ${esc(g.playTime)} · 난이도 ${g.weight.toFixed(1)}</span></span></button><p class="mute small" style="margin:4px 0 0">${esc(g.oneLiner)}</p><div class="mini-links"><a class="cp" href="${esc(cp.url)}" target="_blank" rel="${cp.aff?'noopener sponsored':'noopener'}">${cp.aff?'쿠팡 구매':'쿠팡 찾기'}</a><a href="${esc(bggSearchUrl(g))}" target="_blank" rel="noopener">BGG 정보</a><button type="button" ${act}>${known?'내 게임 열기':'AI 요약 보기'}</button></div></div></div>`;
+  }).join('');
+  return demoBanner()+`<section class="card">${head}<p class="mute small">세계 최대 보드게임 커뮤니티 BoardGameGeek(BGG) 역대 종합 순위 대표작 Top 10이에요. 실시간 변동은 BGG에서 확인할 수 있어요.</p>${items}<div class="links" style="margin-top:12px"><a href="https://boardgamegeek.com/browse/boardgame" target="_blank" rel="noopener">BGG 실시간 전체 순위 보기 ↗</a></div>${anyAff?`<p class="mute small" style="margin-top:8px">${esc(AFF.note)}</p>`:''}</section>`;
+ }
  if(scope==='global'){
   if(!cloud.on()){
    return demoBanner()+`<section class="card">${head}<p class="mute">구글로 로그인하면 앱 전체 사용자가 이 달에 가장 많이 플레이한 게임 순위를 볼 수 있어요. 개인 기록이나 이름은 전혀 공개되지 않아요.</p>${cloud.sb?'<button class="btn sm" data-login>구글로 로그인</button>':''}</section>`;
